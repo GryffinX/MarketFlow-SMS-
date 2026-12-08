@@ -16,3 +16,8 @@ class User(BaseModel):
         self.password = bcrypt.hashpw(password.encode(), bcrypt.gensalt()).decode()
 
     def verify(self, password: str): return bcrypt.checkpw(password.encode(), self.password.encode())
+
+
+class UserSession(BaseModel):
+    user = fields.ForeignKeyField("user.User", related_name="sessions", on_delete=fields.CASCADE)
+    expires_at = fields.DatetimeField()

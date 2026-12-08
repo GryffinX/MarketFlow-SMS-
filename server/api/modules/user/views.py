@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends
 import middleware
 from . import forms, logic
+from .models import UserSession
 
 router = APIRouter()
 
@@ -11,6 +12,11 @@ async def login(data: forms.UserForm):
 @router.post('/signup')
 async def signup(data: forms.UserForm):
     return await logic.signup(data)
+
+@router.post('/logout')
+async def logout(session: UserSession = Depends(middleware.get_session)):
+    await session.delete()
+    return {"message": "Logged out successfully"}
 
 @router.get('/')
 async def get_info(user: str = Depends(middleware.get_user)):

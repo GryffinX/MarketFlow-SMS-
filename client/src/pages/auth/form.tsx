@@ -26,7 +26,7 @@ const AuthForm = ({ isLogin }: LoginProps) => {
       const token = payload.token;
 
       localStorage.setItem("token", token);
-      window.location.href = "/stocks";
+      window.location.replace("/stocks");
       
     } catch (err) {
       console.log(err)

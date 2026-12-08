@@ -139,6 +139,8 @@ asyncio.run(create_users())
 
 New users start with a balance of 100000. Accounts created through sign-up must be verified by an admin before they can trade.
 
+User logins expire after 8 hours. Logging out invalidates that login on the server without ending other logins. After upgrading, run the migrations and sign in again; older user tokens are no longer accepted.
+
 ### 5. Run the market
 
 Open `http://localhost:3000/admin` and log in with the admin credentials from `compose.yaml` (default `admin` / `admin`). From the admin panel you can:
