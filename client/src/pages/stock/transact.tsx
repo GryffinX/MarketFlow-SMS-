@@ -11,7 +11,8 @@ type Props = {
 const Transact = ({ stockId, stockName, price }: Props) => {
   const userStore = useUserStore((state) => state);
 
-  const [units, setUnits] = useState(1);
+  const [unitsInput, setUnitsInput] = useState("1");
+  const units = Number(unitsInput);
   const [isBuy, setIsBuy] = useState(true);
   const [loading, setLoading] = useState(false);
 
@@ -75,17 +76,17 @@ const Transact = ({ stockId, stockName, price }: Props) => {
           <div className="space-y-4 text-sm mb-6">
             <div className="flex justify-between items-center pb-4 border-b border-border/50">
               <span className="text-secondary-foreground">Quantity</span>
-              <div className="flex items-center gap-3">
-                <button
-                  disabled={units == 1}
-                  onClick={() => setUnits(units - 1)}
-                  className="w-6 h-6 rounded bg-background border border-border flex items-center justify-center hover:bg-secondary">-</button>
-                <span className="tabular-nums font-medium w-8 text-center">{units}</span>
-                <button
-                  disabled={units == 100}
-                  onClick={() => setUnits(units + 1)}
-                  className="w-6 h-6 rounded bg-background border border-border flex items-center justify-center hover:bg-secondary">+</button>
-              </div>
+              <div className="flex items-center">
+                <input
+                    type="number"
+                    min="1"
+                    max="100"
+                    step="1"
+                    value={unitsInput}
+                    onChange={(e) => setUnitsInput(e.target.value)}
+                    className="w-24 rounded-md border border-border bg-background px-3 py-2 text-right font-medium tabular-nums outline-none focus:ring-2 focus:ring-primary"
+                />
+              </div> 
             </div>
             <div className="flex justify-between items-center pb-4 border-b border-border/50">
               <span className="text-secondary-foreground">Market Price</span>
